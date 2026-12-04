@@ -102,7 +102,11 @@
   box-shadow: none;
 }
 .react-flow__attribution {
-  display: none;
+  font-size: 9px;
+  opacity: 0.55;
+}
+.react-flow__attribution a {
+  color: #929db2;
 }
 
 @keyframes dash {

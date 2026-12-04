@@ -70,7 +70,7 @@ function BindingGraph({ bindings, selected, onSelect }: { bindings: Binding[]; s
         fitViewOptions={{ padding: 0.08 }}
         nodesDraggable={false}
         nodesConnectable={false}
-        proOptions={{ hideAttribution: true }}
+
       >
         <Background color="#1d2638" gap={24} />
         <Controls showInteractive={false} position="bottom-left" />

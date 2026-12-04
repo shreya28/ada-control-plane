@@ -73,7 +73,7 @@ function FlowDiagram({ entities, engines, placements, selected, onSelect }: { en
         zoomOnPinch={false}
         panOnDrag={false}
         preventScrolling={false}
-        proOptions={{ hideAttribution: true }}
+
       >
         <Background color="#1d2638" gap={24} />
       </ReactFlow>

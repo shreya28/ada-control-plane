@@ -335,6 +335,7 @@ export default function DbirWorkspace() {
         description="One vendor-neutral model of the system: entities, attributes and types, keys and cardinality, ownership, workload, consistency, classification, residency, placement, indexes, partitions, versions and lineage."
         actions={
           <>
+            <DemoBadge label="Demo scenario" />
             <Badge tone="accent">{dbir.data ? `${dbir.data.id}@${dbir.data.version}` : 'Loading…'}</Badge>
             <Button size="sm" icon={<Download size={13} />} onClick={download} disabled={!dbir.data}>
               Export JSON
@@ -424,7 +425,7 @@ export default function DbirWorkspace() {
                 minZoom={0.3}
                 maxZoom={1.8}
                 nodesConnectable={false}
-                proOptions={{ hideAttribution: true }}
+
               >
                 <Background color="#1d2638" gap={24} />
                 <Controls showInteractive={false} position="bottom-left" />

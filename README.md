@@ -13,6 +13,9 @@ npm run lint
 npm run typecheck  # tsc --noEmit (project references)
 npm run build      # typecheck + production build to dist/
 npm run preview    # serve dist/
+npm run test       # unit and component tests (Vitest + Testing Library)
+npm run test:e2e   # end-to-end tests (Playwright, starts its own dev server)
+npm run test:all   # lint + typecheck + unit + e2e
 ```
 
 Node 20+ recommended (built and checked with Node 24).
@@ -62,6 +65,24 @@ Pages import data only through `ada` from `src/services`. To connect a real back
 - **Sample data** uses anonymised operators (`op-7f3a`, …), pseudonymous inspectors (`INSP-0412`) and hashed vehicle identifiers. No real personal data.
 - Items needing confirmation are marked `[CONFIRM: …]` (for example statutory retention periods).
 
+## Tests
+
+**Unit and component (Vitest, jsdom) — 62 tests**
+
+- `src/services/demo/placementModel.test.ts`: expected placement for all 15 entities, chosen engine always passes hard constraints, Spanner excluded by NFR-07 despite the higher weighted score, each constraint (C1, C2, GOV-03, GOV-05, NFR-07), score formula and ranges.
+- `src/services/demo/extraction.test.ts`: entities, workload figures and NFRs from the sample brief, `[CONFIRM]` placeholders, behaviour on edited and unrelated briefs.
+- `src/services/demo/demoService.test.ts`: binding resolution fails closed (missing, empty, pending, revoked, unknown principal, wrong role, cross-operator) and never returns a physical target on denial; every resolution is audited; optimisation stage changes; connector checks are always simulated; connectors hold only `env:` secret references; returned data is copied.
+- `src/components/ui/components.test.tsx`: demo badge, tabs, loading/error/retry states, confirm dialog (Cancel focused by default, Escape cancels).
+- `src/pages/Architect.test.tsx`: staged extraction, empty brief, no-entities empty state.
+
+**End-to-end (Playwright) — 46 tests**, desktop (1440×900) and mobile (Pixel 7):
+
+- `e2e/navigation.spec.ts`: every route via the sidebar with breadcrumb, a visible demo label and no console errors; 404 page; pipeline links; Ctrl+K search; sidebar collapse; no horizontal overflow at desktop width.
+- `e2e/workflows.spec.ts`: architect extraction, DBIR selection/filter/search/JSON, placement override and scorecard, compiler re-run with deployment kept blocked, artifact tabs, six binding resolution cases, revoke confirmation, full optimisation loop with cancel/approve/deploy/rollback, connectors, governance filter, alert acknowledgement, history restore.
+- `e2e/mobile.spec.ts`: drawer navigation and no horizontal overflow on every route.
+
+Playwright uses the locally installed Microsoft Edge (`channel: msedge`), so no browser download is needed. To use Playwright's bundled Chromium instead (for example in CI), run `npx playwright install chromium` and set `PW_CHANNEL=chromium`. Stop any running `npm run dev` first: Vite refuses a second dev server for the same project.
+
 ## Design
 
 Dark theme (bg `#080B12`, panel `#151C2B`, accent `#8B7CFF`, accent2 `#36CFC9`), Inter and JetBrains Mono, fine borders, restrained radii. Motion respects `prefers-reduced-motion` (Motion `reducedMotion="user"` plus a CSS override). Responsive sidebar shell with a mobile drawer, breadcrumbs, Ctrl/⌘+K search across pages, entities and engines, tooltips, loading, empty and error states, and confirmation dialogs for dangerous actions.
@@ -75,4 +96,4 @@ Vite, React 19, TypeScript (strict), Tailwind CSS 4, React Router, React Flow (`
 - No backend, persistence, authentication or real AI; all of it is simulated behind `AdaService`.
 - Requirements extraction only recognises the sample scenario's vocabulary.
 - DBIR graph layout is fixed for the sample scenario; new entities would need an auto-layout.
-- No automated unit or end-to-end tests yet; verification so far is lint, typecheck, build and manual click-through.
+- Tests cover the demo service and UI flows; there is no backend to test against yet, and no CI pipeline is configured.
