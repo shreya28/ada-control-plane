@@ -90,7 +90,7 @@ Playwright uses the locally installed Microsoft Edge (`channel: msedge`), so no 
 - **checks:** `npm ci`, lint, typecheck, unit tests, production build; uploads `dist/` as an artifact (7 days).
 - **e2e:** installs Playwright's bundled Chromium (cached by Playwright version), runs the end-to-end suite with `PW_CHANNEL=chromium`, and uploads the HTML report and traces (14 days).
 
-The workflow uses no secrets, has read-only repository permissions, pins every action to a commit SHA and cancels superseded pull-request runs. It only runs once the repository is pushed to GitHub; this repository has no remote yet.
+The workflow uses no secrets, has read-only repository permissions, pins every action to a commit SHA and cancels superseded pull-request runs. Runs are listed under the repository's Actions tab on GitHub.
 
 ## Design
 
@@ -106,4 +106,3 @@ Vite, React 19, TypeScript (strict), Tailwind CSS 4, React Router, React Flow (`
 - Requirements extraction only recognises the sample scenario's vocabulary.
 - DBIR graph layout is fixed for the sample scenario; new entities would need an auto-layout.
 - Tests cover the demo service and UI flows; there is no backend to test against yet.
-- The CI workflow has been checked locally (same commands, CI mode) but has not yet run on GitHub Actions.
