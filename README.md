@@ -92,6 +92,12 @@ Playwright uses the locally installed Microsoft Edge (`channel: msedge`), so no 
 
 The workflow uses no secrets, has read-only repository permissions, pins every action to a commit SHA and cancels superseded pull-request runs. Runs are listed under the repository's Actions tab on GitHub.
 
+## Deployment
+
+Live demo: **https://ada-control-plane-shreya-60a6.vercel.app** (all data simulated).
+
+Hosted on Vercel, linked to this repository. Every push to `main` redeploys the public site; preview deployments from other branches and pull requests require a Vercel sign-in. `vercel.json` sets the build (`npm ci`, `npm run build`, output `dist/`), rewrites all routes to `index.html` for client-side routing, and adds security headers including `X-Robots-Tag: noindex`.
+
 ## Design
 
 Dark theme (bg `#080B12`, panel `#151C2B`, accent `#8B7CFF`, accent2 `#36CFC9`), Inter and JetBrains Mono, fine borders, restrained radii. Motion respects `prefers-reduced-motion` (Motion `reducedMotion="user"` plus a CSS override). Responsive sidebar shell with a mobile drawer, breadcrumbs, Ctrl/⌘+K search across pages, entities and engines, tooltips, loading, empty and error states, and confirmation dialogs for dangerous actions.
