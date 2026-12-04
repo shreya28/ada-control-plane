@@ -18,7 +18,7 @@ npm run test:e2e   # end-to-end tests (Playwright, starts its own dev server)
 npm run test:all   # lint + typecheck + unit + e2e
 ```
 
-Node 20+ recommended (built and checked with Node 24).
+Node 20.19+ required (`.nvmrc` pins 24, which CI uses).
 
 ## The five pillars and where they live
 
@@ -83,6 +83,15 @@ Pages import data only through `ada` from `src/services`. To connect a real back
 
 Playwright uses the locally installed Microsoft Edge (`channel: msedge`), so no browser download is needed. To use Playwright's bundled Chromium instead (for example in CI), run `npx playwright install chromium` and set `PW_CHANNEL=chromium`. Stop any running `npm run dev` first: Vite refuses a second dev server for the same project.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on pushes to `main`, on pull requests and on manual dispatch, on `ubuntu-latest` with Node from `.nvmrc`:
+
+- **checks:** `npm ci`, lint, typecheck, unit tests, production build; uploads `dist/` as an artifact (7 days).
+- **e2e:** installs Playwright's bundled Chromium (cached by Playwright version), runs the end-to-end suite with `PW_CHANNEL=chromium`, and uploads the HTML report and traces (14 days).
+
+The workflow uses no secrets, has read-only repository permissions, pins every action to a commit SHA and cancels superseded pull-request runs. It only runs once the repository is pushed to GitHub; this repository has no remote yet.
+
 ## Design
 
 Dark theme (bg `#080B12`, panel `#151C2B`, accent `#8B7CFF`, accent2 `#36CFC9`), Inter and JetBrains Mono, fine borders, restrained radii. Motion respects `prefers-reduced-motion` (Motion `reducedMotion="user"` plus a CSS override). Responsive sidebar shell with a mobile drawer, breadcrumbs, Ctrl/⌘+K search across pages, entities and engines, tooltips, loading, empty and error states, and confirmation dialogs for dangerous actions.
@@ -96,4 +105,5 @@ Vite, React 19, TypeScript (strict), Tailwind CSS 4, React Router, React Flow (`
 - No backend, persistence, authentication or real AI; all of it is simulated behind `AdaService`.
 - Requirements extraction only recognises the sample scenario's vocabulary.
 - DBIR graph layout is fixed for the sample scenario; new entities would need an auto-layout.
-- Tests cover the demo service and UI flows; there is no backend to test against yet, and no CI pipeline is configured.
+- Tests cover the demo service and UI flows; there is no backend to test against yet.
+- The CI workflow has been checked locally (same commands, CI mode) but has not yet run on GitHub Actions.
